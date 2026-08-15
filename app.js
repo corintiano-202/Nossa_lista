@@ -1324,26 +1324,32 @@ async function salvar() {
 CARREGAR
 ========================= */
 
-function carregar() {
+async function carregar() {
 
-const dados =
-localStorage.getItem(
-"nossaLista"
-);
+  const { data, error } = await supabase
+    .from("nossa_lista")
+    .select("*")
+    .order("criado_em", { ascending: true });
 
-if (!dados) return;
+  if (error) {
+    console.error("Erro ao carregar:", error);
+    return;
+  }
 
-try {
+  conteudos = data.map(item => ({
+    id: item.id,
+    titulo: item.titulo,
+    tipo: item.tipo,
+    status: item.status,
+    capa: item.capa || "",
+    temporada: item.temporada,
+    episodio: item.episodio,
+    favorito: item.favorito,
+    notaVoce: item.nota_voce,
+    notaEla: item.nota_ela
+  }));
 
-conteudos =
-  JSON.parse(dados);
-
-} catch {
-
-conteudos = [];
-
-}
-
+  renderizar();
 }
 
 /* =========================
@@ -1374,5 +1380,3 @@ INICIAR
 ========================= */
 
 carregar();
-
-renderizar();
