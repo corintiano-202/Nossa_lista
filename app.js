@@ -1293,12 +1293,30 @@ const elemento =
 SALVAR
 ========================= */
 
-function salvar() {
+async function salvar() {
 
-localStorage.setItem(
-"nossaLista",
-JSON.stringify(conteudos)
-);
+  const dados = conteudos.map(item => ({
+    titulo: item.titulo,
+    tipo: item.tipo,
+    status: item.status,
+    capa: item.capa || null,
+    temporada: item.temporada,
+    episodio: item.episodio,
+    favorito: item.favorito,
+    nota_voce: item.notaVoce,
+    nota_ela: item.notaEla,
+    adicionado_por: "usuario"
+  }));
+
+  const { error } = await supabase
+    .from("nossa_lista")
+    .upsert(dados);
+
+  if (error) {
+    console.error("Erro ao salvar:", error);
+    alert("Não foi possível salvar no banco.");
+  }
+}
 
 }
 
