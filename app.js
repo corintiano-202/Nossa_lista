@@ -1,5 +1,7 @@
-const SUPABASE_URL = "https://xciklsbkpcrdsuzvahww.supabase.co";
-const SUPABASE_KEY = "sb_publishable_X_OJm5yD6CG4RbUyTnFi3g_c3bcHQUV";
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 const supabase = window.supabase.createClient(
   SUPABASE_URL,
@@ -1308,7 +1310,7 @@ async function salvar() {
     adicionado_por: "usuario"
   }));
 
-  const { error } = await supabase
+  const { error } = await supabaseClient
     .from("nossa_lista")
     .upsert(dados);
 
@@ -1326,7 +1328,7 @@ CARREGAR
 
 async function carregar() {
 
-  const { data, error } = await supabase
+  const { data, error } = await supabaseClient
     .from("nossa_lista")
     .select("*")
     .order("criado_em", { ascending: true });
