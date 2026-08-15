@@ -1,3 +1,11 @@
+const SUPABASE_URL = "https://xciklsbkpcrdsuzvahww.supabase.co";
+const SUPABASE_KEY = "sb_publishable_X_OJm5yD6CG4RbUyTnFi3g_c3bcHQUV";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 let conteudos = [];
 
 let filtroAtual = "todos";
