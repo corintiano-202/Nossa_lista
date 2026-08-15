@@ -257,10 +257,16 @@ main {
 
 .carrossel {
   display: flex;
+  gap: 12px;
 
-  overflow: hidden;
+  overflow-x: auto;
 
   scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carrossel::-webkit-scrollbar {
+  display: none;
 }
 
 .carrossel .card {
@@ -407,7 +413,7 @@ form select {
   padding: 11px;
 
   border: 1px solid var(--borda);
-  border-radius: 9px;
+  border-radius: 99px;
 
   outline: none;
 
