@@ -820,7 +820,7 @@ ${
         id="notaVoce"
         class="nota"
       >
-        Você:
+        Eu:
         ${
           item.notaVoce ??
           "Adicionar nota"
