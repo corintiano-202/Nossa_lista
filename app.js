@@ -1,73 +1,129 @@
-const SUPABASE_URL = "https://xciklsbkpcrdsuzvahww.supabase.co";
-const SUPABASE_KEY = "SUA_CHAVE_ANON_COMPLETA_AQUI";
-
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
 let conteudos = [];
+
 let filtroAtual = "todos";
+
 let paginaAtual = "principal";
+
 let quantidadeAssistir = 5;
 
 /* =========================
 ELEMENTOS
 ========================= */
 
-const modalAdicionar = document.getElementById("modalAdicionar");
-const modalDetalhes = document.getElementById("modalDetalhes");
-const paginaPrincipal = document.getElementById("paginaPrincipal");
-const paginaFavoritos = document.getElementById("paginaFavoritos");
-const paginaCategoria = document.getElementById("paginaCategoria");
-const listaFavoritos = document.getElementById("listaFavoritos");
-const listaCategoria = document.getElementById("listaCategoria");
-const tituloCategoria = document.getElementById("tituloCategoria");
-const formAdicionar = document.getElementById("formAdicionar");
-const tipo = document.getElementById("tipo");
-const dadosSerie = document.getElementById("dadosSerie");
-const previewCapa = document.getElementById("previewCapa");
-const nomeCapa = document.getElementById("nomeCapa");
-const detalhesConteudo = document.getElementById("detalhesConteudo");
+const modalAdicionar =
+document.getElementById("modalAdicionar");
+
+const modalDetalhes =
+document.getElementById("modalDetalhes");
+
+const paginaPrincipal =
+document.getElementById("paginaPrincipal");
+
+const paginaFavoritos =
+document.getElementById("paginaFavoritos");
+
+const paginaCategoria =
+document.getElementById("paginaCategoria");
+
+const listaFavoritos =
+document.getElementById("listaFavoritos");
+
+const listaCategoria =
+document.getElementById("listaCategoria");
+
+const tituloCategoria =
+document.getElementById("tituloCategoria");
+
+const formAdicionar =
+document.getElementById("formAdicionar");
+
+const tipo =
+document.getElementById("tipo");
+
+const dadosSerie =
+document.getElementById("dadosSerie");
+
+const previewCapa =
+document.getElementById("previewCapa");
+
+const nomeCapa =
+document.getElementById("nomeCapa");
+
+const detalhesConteudo =
+document.getElementById("detalhesConteudo");
 
 /* =========================
 MODAL ADICIONAR
 ========================= */
 
-document.getElementById("btnAdicionar").addEventListener("click", () => {
-  modalAdicionar.classList.remove("escondido");
+document
+.getElementById("btnAdicionar")
+.addEventListener("click", () => {
+
+modalAdicionar.classList.remove(
+  "escondido"
+);
+
 });
 
-document.getElementById("fecharAdicionar").addEventListener("click", fecharAdicionar);
+document
+.getElementById("fecharAdicionar")
+.addEventListener("click", fecharAdicionar);
 
 function fecharAdicionar() {
-  modalAdicionar.classList.add("escondido");
+
+modalAdicionar.classList.add(
+"escondido"
+);
+
 }
 
 /* =========================
 FECHAR DETALHES
 ========================= */
 
-document.getElementById("fecharDetalhes").addEventListener("click", () => {
-  modalDetalhes.classList.add("escondido");
+document
+.getElementById("fecharDetalhes")
+.addEventListener("click", () => {
+
+modalDetalhes.classList.add(
+  "escondido"
+);
+
 });
 
 /* =========================
 CAPA
 ========================= */
 
-document.getElementById("capa").addEventListener("change", (event) => {
-  const arquivo = event.target.files[0];
-  if (!arquivo) return;
+document
+.getElementById("capa")
+.addEventListener("change", (event) => {
 
-  const leitor = new FileReader();
-  leitor.onload = () => {
-    previewCapa.src = leitor.result;
-    previewCapa.classList.remove("escondido");
-    nomeCapa.textContent = arquivo.name;
-  };
+const arquivo =
+  event.target.files[0];
 
-  leitor.readAsDataURL(arquivo);
+if (!arquivo) return;
+
+const leitor =
+  new FileReader();
+
+leitor.onload = () => {
+
+  previewCapa.src =
+    leitor.result;
+
+  previewCapa.classList.remove(
+    "escondido"
+  );
+
+  nomeCapa.textContent =
+    arquivo.name;
+
+};
+
+leitor.readAsDataURL(arquivo);
+
 });
 
 /* =========================
@@ -75,120 +131,285 @@ TIPO
 ========================= */
 
 tipo.addEventListener("change", () => {
-  if (tipo.value === "serie") {
-    dadosSerie.classList.remove("escondido");
-  } else {
-    dadosSerie.classList.add("escondido");
-  }
+
+if (tipo.value === "serie") {
+
+dadosSerie.classList.remove(
+  "escondido"
+);
+
+} else {
+
+dadosSerie.classList.add(
+  "escondido"
+);
+
+}
+
 });
 
 /* =========================
 ADICIONAR
 ========================= */
 
-formAdicionar.addEventListener("submit", async (event) => {
-  event.preventDefault();
+formAdicionar.addEventListener(
+"submit",
+(event) => {
 
-  const titulo = document.getElementById("titulo").value.trim();
-  const status = document.getElementById("status").value;
+event.preventDefault();
 
-  if (!titulo) {
-    alert("Digite o título.");
-    return;
-  }
 
-  const novoTemp = {
-    titulo,
-    tipo: tipo.value,
-    status,
-    capa: previewCapa.src || "",
-    temporada: tipo.value === "serie" ? Number(document.getElementById("temporada").value) : null,
-    episodio: tipo.value === "serie" ? Number(document.getElementById("episodio").value) : null,
-    favorito: false,
-    notaVoce: null,
-    notaEla: null,
-    adicionado_por: "usuario"
-  };
+const titulo =
+  document
+    .getElementById("titulo")
+    .value
+    .trim();
 
-  const itemSalvo = await salvarItem(novoTemp);
 
-  if (!itemSalvo) return;
+const status =
+  document
+    .getElementById("status")
+    .value;
 
-  conteudos.push(itemSalvo);
 
-  formAdicionar.reset();
-  previewCapa.src = "";
-  previewCapa.classList.add("escondido");
-  nomeCapa.textContent = "Escolha uma imagem da galeria";
-  dadosSerie.classList.add("escondido");
+if (!titulo) {
 
-  fecharAdicionar();
-  renderizarTudo();
-});
+  alert("Digite o título.");
+
+  return;
+
+}
+
+
+const novo = {
+
+  id: Date.now(),
+
+  titulo,
+
+  tipo: tipo.value,
+
+  status,
+
+  capa:
+    previewCapa.src || "",
+
+  temporada:
+    tipo.value === "serie"
+      ? Number(
+          document
+            .getElementById("temporada")
+            .value
+        )
+      : null,
+
+  episodio:
+    tipo.value === "serie"
+      ? Number(
+          document
+            .getElementById("episodio")
+            .value
+        )
+      : null,
+
+  favorito: false,
+
+  notaVoce: null,
+
+  notaEla: null
+
+};
+
+
+conteudos.push(novo);
+
+salvar();
+
+formAdicionar.reset();
+
+previewCapa.src = "";
+
+previewCapa.classList.add(
+  "escondido"
+);
+
+nomeCapa.textContent =
+  "Escolha uma imagem da galeria";
+
+dadosSerie.classList.add(
+  "escondido"
+);
+
+fecharAdicionar();
+
+renderizar();
+
+}
+);
 
 /* =========================
 FILTROS
 ========================= */
 
-document.querySelectorAll(".filtro").forEach((botao) => {
-  botao.addEventListener("click", () => {
-    document.querySelectorAll(".filtro").forEach((b) => b.classList.remove("ativo"));
+document
+.querySelectorAll(".filtro")
+.forEach((botao) => {
+
+botao.addEventListener(
+  "click",
+  () => {
+
+    document
+      .querySelectorAll(".filtro")
+      .forEach((b) =>
+        b.classList.remove("ativo")
+      );
+
+
     botao.classList.add("ativo");
-    filtroAtual = botao.dataset.tipo;
-    abrirCategoria(filtroAtual);
-  });
+
+
+    filtroAtual =
+      botao.dataset.tipo;
+
+
+    abrirCategoria(
+      filtroAtual
+    );
+
+  }
+
+);
+
 });
 
 /* =========================
 FAVORITOS
 ========================= */
 
-document.getElementById("btnFavoritos").addEventListener("click", abrirFavoritos);
+document
+.getElementById("btnFavoritos")
+.addEventListener(
+"click",
+abrirFavoritos
+);
 
 function abrirFavoritos() {
-  paginaAtual = "favoritos";
-  paginaPrincipal.classList.add("escondido");
-  paginaCategoria.classList.add("escondido");
-  paginaFavoritos.classList.remove("escondido");
-  renderizarFavoritos();
+
+paginaAtual =
+"favoritos";
+
+paginaPrincipal.classList.add(
+"escondido"
+);
+
+paginaCategoria.classList.add(
+"escondido"
+);
+
+paginaFavoritos.classList.remove(
+"escondido"
+);
+
+renderizarFavoritos();
+
 }
 
-document.getElementById("voltarFavoritos").addEventListener("click", voltarPrincipal);
+/* =========================
+VOLTAR FAVORITOS
+========================= */
+
+document
+.getElementById("voltarFavoritos")
+.addEventListener(
+"click",
+voltarPrincipal
+);
 
 /* =========================
 CATEGORIAS
 ========================= */
 
-function abrirCategoria(tipoCat) {
-  if (tipoCat === "todos") {
-    voltarPrincipal();
-    return;
-  }
+function abrirCategoria(tipo) {
 
-  paginaAtual = "categoria";
-  paginaPrincipal.classList.add("escondido");
-  paginaFavoritos.classList.add("escondido");
-  paginaCategoria.classList.remove("escondido");
-  tituloCategoria.textContent = tipoCat === "filme" ? "Filmes" : "Séries";
+if (tipo === "todos") {
 
-  renderizarCategoria(tipoCat);
+voltarPrincipal();
+
+return;
+
 }
 
-document.getElementById("voltarCategoria").addEventListener("click", voltarPrincipal);
+paginaAtual =
+"categoria";
+
+paginaPrincipal.classList.add(
+"escondido"
+);
+
+paginaFavoritos.classList.add(
+"escondido"
+);
+
+paginaCategoria.classList.remove(
+"escondido"
+);
+
+tituloCategoria.textContent =
+tipo === "filme"
+? "Filmes"
+: "Séries";
+
+renderizarCategoria(tipo);
+
+}
+
+/* =========================
+VOLTAR
+========================= */
+
+document
+.getElementById("voltarCategoria")
+.addEventListener(
+"click",
+voltarPrincipal
+);
 
 function voltarPrincipal() {
-  paginaAtual = "principal";
-  paginaFavoritos.classList.add("escondido");
-  paginaCategoria.classList.add("escondido");
-  paginaPrincipal.classList.remove("escondido");
 
-  filtroAtual = "todos";
+paginaAtual =
+"principal";
 
-  document.querySelectorAll(".filtro").forEach((b) => b.classList.remove("ativo"));
-  const btnTodos = document.querySelector('.filtro[data-tipo="todos"]');
-  if (btnTodos) btnTodos.classList.add("ativo");
+paginaFavoritos.classList.add(
+"escondido"
+);
 
-  renderizar();
+paginaCategoria.classList.add(
+"escondido"
+);
+
+paginaPrincipal.classList.remove(
+"escondido"
+);
+
+filtroAtual =
+"todos";
+
+
+document
+.querySelectorAll(".filtro")
+.forEach((b) =>
+b.classList.remove("ativo")
+);
+
+document
+.querySelector(
+'.filtro[data-tipo="todos"]'
+)
+.classList.add("ativo");
+
+renderizar();
+
 }
 
 /* =========================
@@ -196,88 +417,196 @@ RENDER PRINCIPAL
 ========================= */
 
 function renderizar() {
-  const assistindo = document.getElementById("assistindo");
-  const assistir = document.getElementById("assistir");
-  const assistidos = document.getElementById("assistidos");
 
-  if (assistindo) assistindo.innerHTML = "";
-  if (assistir) assistir.innerHTML = "";
-  if (assistidos) assistidos.innerHTML = "";
+const assistindo =
+document.getElementById(
+"assistindo"
+);
 
-  conteudos
-    .filter((item) => item.status === "assistindo")
-    .forEach((item) => assistindo.appendChild(criarCard(item)));
+const assistir =
+document.getElementById(
+"assistir"
+);
 
-  const listaAssistir = conteudos.filter((item) => item.status === "assistir");
+const assistidos =
+document.getElementById(
+"assistidos"
+);
 
-  listaAssistir.slice(0, quantidadeAssistir).forEach((item) => assistir.appendChild(criarCard(item)));
+assistindo.innerHTML = "";
 
-  const botaoTodos = document.getElementById("verTodosAssistir");
-  if (botaoTodos) {
-    if (listaAssistir.length > quantidadeAssistir) {
-      botaoTodos.classList.remove("escondido");
-    } else {
-      botaoTodos.classList.add("escondido");
-    }
-  }
+assistir.innerHTML = "";
 
-  conteudos
-    .filter((item) => item.status === "assistido")
-    .forEach((item) => assistidos.appendChild(criarCard(item)));
+assistidos.innerHTML = "";
 
-  mostrarVazios();
+conteudos
+.filter(
+item =>
+item.status === "assistindo"
+)
+.forEach(
+item =>
+assistindo.appendChild(
+criarCard(item)
+)
+);
+
+const listaAssistir =
+conteudos.filter(
+item =>
+item.status === "assistir"
+);
+
+listaAssistir
+.slice(0, quantidadeAssistir)
+.forEach(
+item =>
+assistir.appendChild(
+criarCard(item)
+)
+);
+
+const botaoTodos =
+document.getElementById(
+"verTodosAssistir"
+);
+
+if (
+listaAssistir.length >
+quantidadeAssistir
+) {
+
+botaoTodos.classList.remove(
+  "escondido"
+);
+
+} else {
+
+botaoTodos.classList.add(
+  "escondido"
+);
+
+}
+
+conteudos
+.filter(
+item =>
+item.status === "assistido"
+)
+.forEach(
+item =>
+assistidos.appendChild(
+criarCard(item)
+)
+);
+
+mostrarVazios();
+
 }
 
 /* =========================
 VER TODOS
 ========================= */
 
-const btnVerTodos = document.getElementById("verTodosAssistir");
-if (btnVerTodos) {
-  btnVerTodos.addEventListener("click", () => {
-    quantidadeAssistir = conteudos.filter((item) => item.status === "assistir").length;
-    renderizar();
-  });
+document
+.getElementById("verTodosAssistir")
+.addEventListener(
+"click",
+() => {
+
+quantidadeAssistir =
+    conteudos.filter(
+      item =>
+        item.status === "assistir"
+    ).length;
+
+  renderizar();
+
 }
 
+);
+
 /* =========================
-FAVORITOS RENDER
+FAVORITOS
 ========================= */
 
 function renderizarFavoritos() {
-  listaFavoritos.innerHTML = "";
 
-  const favoritos = conteudos
-    .filter((item) => item.favorito)
-    .sort((a, b) => obterNota(b) - obterNota(a));
+listaFavoritos.innerHTML = "";
 
-  if (!favoritos.length) {
-    listaFavoritos.innerHTML = `<div class="vazio">Nenhum favorito ainda.</div>`;
-    return;
-  }
+const favoritos =
+conteudos
+.filter(
+item =>
+item.favorito
+)
+.sort(
+(a, b) =>
+obterNota(b) -
+obterNota(a)
+);
 
-  favoritos.forEach((item) => listaFavoritos.appendChild(criarCard(item)));
+if (!favoritos.length) {
+
+listaFavoritos.innerHTML = `
+  <div class="vazio">
+    Nenhum favorito ainda.
+  </div>
+`;
+
+return;
+
+}
+
+favoritos.forEach(
+item =>
+listaFavoritos.appendChild(
+criarCard(item)
+)
+);
+
 }
 
 /* =========================
-CATEGORIA RENDER
+CATEGORIA
 ========================= */
 
-function renderizarCategoria(tipoCat) {
-  listaCategoria.innerHTML = "";
+function renderizarCategoria(tipo) {
 
-  const wrapper = document.createElement("div");
-  wrapper.className = "lista";
+listaCategoria.innerHTML = "";
 
-  conteudos
-    .filter((item) => item.tipo === tipoCat)
-    .forEach((item) => wrapper.appendChild(criarCard(item)));
+const wrapper =
+document.createElement("div");
 
-  if (!wrapper.children.length) {
-    wrapper.innerHTML = `<div class="vazio">Nenhum conteúdo aqui.</div>`;
-  }
+wrapper.className =
+"lista";
 
-  listaCategoria.appendChild(wrapper);
+conteudos
+.filter(
+item =>
+item.tipo === tipo
+)
+.forEach(
+item =>
+wrapper.appendChild(
+criarCard(item)
+)
+);
+
+if (!wrapper.children.length) {
+
+wrapper.innerHTML = `
+  <div class="vazio">
+    Nenhum conteúdo aqui.
+  </div>
+`;
+
+}
+
+listaCategoria.appendChild(
+wrapper
+);
+
 }
 
 /* =========================
@@ -285,26 +614,102 @@ CARD
 ========================= */
 
 function criarCard(item) {
-  const card = document.createElement("article");
-  card.className = "card";
 
-  const media = calcularMedia(item);
+const card =
+document.createElement("article");
 
-  card.innerHTML = `
-    <div class="capa">
-      ${item.capa ? `<img src="${item.capa}" alt="${escapar(item.titulo)}">` : `<div class="sem-capa">Sem capa</div>`}
-      ${item.favorito ? `<span class="estrela">★</span>` : ""}
-    </div>
-    <div class="card-info">
-      <h3>${escapar(item.titulo)}</h3>
-      ${item.tipo === "serie" ? `<p>T${item.temporada} • EP ${item.episodio}</p>` : ""}
-      ${item.status === "assistido" ? `<div class="media">${media !== null ? `★ ${media}` : "Sem notas"}</div>` : ""}
-    </div>
-  `;
+card.className =
+"card";
 
-  card.addEventListener("click", () => abrirDetalhes(item));
+const media =
+calcularMedia(item);
 
-  return card;
+card.innerHTML = `
+
+<div class="capa">
+
+  ${
+    item.capa
+
+    ? `
+      <img
+        src="${item.capa}"
+        alt="${escapar(item.titulo)}"
+      >
+    `
+
+    : `
+      <div class="sem-capa">
+        Sem capa
+      </div>
+    `
+  }
+
+
+  ${
+    item.favorito
+
+    ? `
+      <span class="estrela">
+        ★
+      </span>
+    `
+
+    : ""
+  }
+
+</div>
+
+
+<div class="card-info">
+
+  <h3>
+    ${escapar(item.titulo)}
+  </h3>
+
+
+  ${
+    item.tipo === "serie"
+
+    ? `
+      <p>
+        T${item.temporada}
+        •
+        EP ${item.episodio}
+      </p>
+    `
+
+    : ""
+  }
+
+
+  ${
+    item.status === "assistido"
+
+    ? `
+      <div class="media">
+        ${
+          media !== null
+            ? `★ ${media}`
+            : "Sem notas"
+        }
+      </div>
+    `
+
+    : ""
+  }
+
+</div>
+
+`;
+
+card.addEventListener(
+"click",
+() => abrirDetalhes(item)
+);
+
+return card;
+
 }
 
 /* =========================
@@ -312,51 +717,173 @@ DETALHES
 ========================= */
 
 function abrirDetalhes(item) {
-  const media = calcularMedia(item);
 
-  detalhesConteudo.innerHTML = `
-    <div class="detalhe-capa">
-      ${item.capa ? `<img src="${item.capa}" alt="${escapar(item.titulo)}">` : `<div class="sem-capa">Sem capa</div>`}
+const media =
+calcularMedia(item);
+
+detalhesConteudo.innerHTML = `
+
+<div class="detalhe-capa">
+
+  ${
+    item.capa
+
+    ? `
+      <img
+        src="${item.capa}"
+        alt="${escapar(item.titulo)}"
+      >
+    `
+
+    : `
+      <div class="sem-capa">
+        Sem capa
+      </div>
+    `
+  }
+
+</div>
+
+
+<h2>
+  ${escapar(item.titulo)}
+</h2>
+
+
+<p class="tipo">
+
+  ${
+    item.tipo === "filme"
+      ? "Filme"
+      : "Série"
+  }
+
+</p>
+
+
+${
+  item.tipo === "serie"
+
+  ? `
+    <div class="progresso">
+
+      <p>
+        Temporada ${item.temporada}
+        •
+        Episódio ${item.episodio}
+      </p>
+
+      <div class="controles">
+
+        <button id="diminuirEp">
+          −
+        </button>
+
+        <strong>
+          EP ${item.episodio}
+        </strong>
+
+        <button id="aumentarEp">
+          +
+        </button>
+
+      </div>
+
     </div>
-    <h2>${escapar(item.titulo)}</h2>
-    <p class="tipo">${item.tipo === "filme" ? "Filme" : "Série"}</p>
+  `
 
-    ${
-      item.tipo === "serie"
-        ? `
-        <div class="progresso">
-          <p>Temporada ${item.temporada} • Episódio ${item.episodio}</p>
-          <div class="controles">
-            <button id="diminuirEp">−</button>
-            <strong>EP ${item.episodio}</strong>
-            <button id="aumentarEp">+</button>
-          </div>
-        </div>
-      `
-        : ""
-    }
+  : ""
+}
 
-    ${
-      item.status !== "assistido"
-        ? `<button id="marcarAssistido" class="btn-principal">✓ Marcar como assistido</button>`
-        : `
-        <div class="notas">
-          <h3>Nossas notas</h3>
-          <button id="notaVoce" class="nota">Você: ${item.notaVoce ?? "Adicionar nota"}</button>
-          <button id="notaEla" class="nota">Ela: ${item.notaEla ?? "Adicionar nota"}</button>
-          <div class="media-grande">${media !== null ? `Média: ${media}` : "Ainda sem média"}</div>
-        </div>
-      `
-    }
 
-    <button id="toggleFavorito" class="btn-favorito">
-      ${item.favorito ? "★ Remover dos favoritos" : "☆ Adicionar aos favoritos"}
+${
+  item.status !== "assistido"
+
+  ? `
+    <button
+      id="marcarAssistido"
+      class="btn-principal"
+    >
+      ✓ Marcar como assistido
     </button>
-    <button id="excluirConteudo" class="btn-excluir">Excluir da lista</button>
-  `;
+  `
 
-  modalDetalhes.classList.remove("escondido");
-  configurarDetalhes(item);
+  : `
+    <div class="notas">
+
+      <h3>
+        Nossas notas
+      </h3>
+
+
+      <button
+        id="notaVoce"
+        class="nota"
+      >
+        Você:
+        ${
+          item.notaVoce ??
+          "Adicionar nota"
+        }
+      </button>
+
+
+      <button
+        id="notaEla"
+        class="nota"
+      >
+        Ela:
+        ${
+          item.notaEla ??
+          "Adicionar nota"
+        }
+      </button>
+
+
+      <div class="media-grande">
+
+        ${
+          media !== null
+            ? `Média: ${media}`
+            : "Ainda sem média"
+        }
+
+      </div>
+
+    </div>
+  `
+}
+
+
+<button
+  id="toggleFavorito"
+  class="btn-favorito"
+>
+
+  ${
+    item.favorito
+      ? "★ Remover dos favoritos"
+      : "☆ Adicionar aos favoritos"
+  }
+
+</button>
+
+
+<button
+  id="excluirConteudo"
+  class="btn-excluir"
+>
+  Excluir da lista
+</button>
+
+`;
+
+modalDetalhes.classList.remove(
+"escondido"
+);
+
+configurarDetalhes(item);
+
 }
 
 /* =========================
@@ -364,107 +891,259 @@ DETALHES - AÇÕES
 ========================= */
 
 function configurarDetalhes(item) {
-  const favorito = document.getElementById("toggleFavorito");
-  favorito.addEventListener("click", async () => {
-    item.favorito = !item.favorito;
-    if (await atualizarNoBanco(item)) {
-      abrirDetalhes(item);
-      renderizarTudo();
-    }
-  });
 
-  const excluir = document.getElementById("excluirConteudo");
-  excluir.addEventListener("click", async () => {
-    const confirmar = confirm(`Excluir "${item.titulo}" da lista?`);
-    if (!confirmar) return;
+const favorito =
+document.getElementById(
+"toggleFavorito"
+);
 
-    const { error } = await supabase.from("nossa_lista").delete().eq("id", item.id);
+favorito.addEventListener(
+"click",
+() => {
 
-    if (error) {
-      console.error("Erro ao excluir:", error);
-      alert("Não foi possível excluir.");
-      return;
-    }
+item.favorito =
+    !item.favorito;
 
-    conteudos = conteudos.filter((outro) => outro.id !== item.id);
-    modalDetalhes.classList.add("escondido");
+  salvar();
+
+  abrirDetalhes(item);
+
+  renderizarTudo();
+
+}
+
+);
+
+const excluir =
+document.getElementById(
+"excluirConteudo"
+);
+
+excluir.addEventListener(
+"click",
+() => {
+
+const confirmar =
+    confirm(
+      `Excluir "${item.titulo}" da lista?`
+    );
+
+
+  if (!confirmar) return;
+
+
+  conteudos =
+    conteudos.filter(
+      outro =>
+        outro.id !== item.id
+    );
+
+
+  salvar();
+
+  modalDetalhes.classList.add(
+    "escondido"
+  );
+
+  renderizarTudo();
+
+}
+
+);
+
+const marcar =
+document.getElementById(
+"marcarAssistido"
+);
+
+if (marcar) {
+
+marcar.addEventListener(
+  "click",
+  () => {
+
+    item.status =
+      "assistido";
+
+    salvar();
+
+    abrirDetalhes(item);
+
     renderizarTudo();
-  });
 
-  const marcar = document.getElementById("marcarAssistido");
-  if (marcar) {
-    marcar.addEventListener("click", async () => {
-      item.status = "assistido";
-      if (await atualizarNoBanco(item)) {
-        abrirDetalhes(item);
-        renderizarTudo();
-      }
-    });
   }
+);
 
-  const notaVoce = document.getElementById("notaVoce");
-  if (notaVoce) {
-    notaVoce.addEventListener("click", async () => {
-      const valor = prompt("Sua nota de 0 a 10:", item.notaVoce ?? "");
-      if (valor === null || valor === "") return;
+}
 
-      const numero = Number(valor);
-      if (Number.isNaN(numero) || numero < 0 || numero > 10) {
-        alert("Digite uma nota de 0 a 10.");
-        return;
-      }
+const notaVoce =
+document.getElementById(
+"notaVoce"
+);
 
-      item.notaVoce = numero;
-      if (await atualizarNoBanco(item)) {
-        abrirDetalhes(item);
-        renderizarTudo();
-      }
-    });
+if (notaVoce) {
+
+notaVoce.addEventListener(
+  "click",
+  () => {
+
+    const valor =
+      prompt(
+        "Sua nota de 0 a 10:",
+        item.notaVoce ?? ""
+      );
+
+
+    if (
+      valor === null ||
+      valor === ""
+    ) return;
+
+
+    const numero =
+      Number(valor);
+
+
+    if (
+      Number.isNaN(numero) ||
+      numero < 0 ||
+      numero > 10
+    ) {
+
+      alert(
+        "Digite uma nota de 0 a 10."
+      );
+
+      return;
+
+    }
+
+
+    item.notaVoce =
+      numero;
+
+    salvar();
+
+    abrirDetalhes(item);
+
+    renderizarTudo();
+
   }
+);
 
-  const notaEla = document.getElementById("notaEla");
-  if (notaEla) {
-    notaEla.addEventListener("click", async () => {
-      const valor = prompt("Nota dela de 0 a 10:", item.notaEla ?? "");
-      if (valor === null || valor === "") return;
+}
 
-      const numero = Number(valor);
-      if (Number.isNaN(numero) || numero < 0 || numero > 10) {
-        alert("Digite uma nota de 0 a 10.");
-        return;
-      }
+const notaEla =
+document.getElementById(
+"notaEla"
+);
 
-      item.notaEla = numero;
-      if (await atualizarNoBanco(item)) {
-        abrirDetalhes(item);
-        renderizarTudo();
-      }
-    });
+if (notaEla) {
+
+notaEla.addEventListener(
+  "click",
+  () => {
+
+    const valor =
+      prompt(
+        "Nota dela de 0 a 10:",
+        item.notaEla ?? ""
+      );
+
+
+    if (
+      valor === null ||
+      valor === ""
+    ) return;
+
+
+    const numero =
+      Number(valor);
+
+
+    if (
+      Number.isNaN(numero) ||
+      numero < 0 ||
+      numero > 10
+    ) {
+
+      alert(
+        "Digite uma nota de 0 a 10."
+      );
+
+      return;
+
+    }
+
+
+    item.notaEla =
+      numero;
+
+    salvar();
+
+    abrirDetalhes(item);
+
+    renderizarTudo();
+
   }
+);
 
-  const diminuir = document.getElementById("diminuirEp");
-  if (diminuir) {
-    diminuir.addEventListener("click", async () => {
-      if (item.episodio > 1) {
-        item.episodio--;
-        if (await atualizarNoBanco(item)) {
-          abrirDetalhes(item);
-          renderizarTudo();
-        }
-      }
-    });
-  }
+}
 
-  const aumentar = document.getElementById("aumentarEp");
-  if (aumentar) {
-    aumentar.addEventListener("click", async () => {
-      item.episodio++;
-      if (await atualizarNoBanco(item)) {
-        abrirDetalhes(item);
-        renderizarTudo();
-      }
-    });
+const diminuir =
+document.getElementById(
+"diminuirEp"
+);
+
+if (diminuir) {
+
+diminuir.addEventListener(
+  "click",
+  () => {
+
+    if (
+      item.episodio > 1
+    ) {
+
+      item.episodio--;
+
+      salvar();
+
+      abrirDetalhes(item);
+
+      renderizarTudo();
+
+    }
+
   }
+);
+
+}
+
+const aumentar =
+document.getElementById(
+"aumentarEp"
+);
+
+if (aumentar) {
+
+aumentar.addEventListener(
+  "click",
+  () => {
+
+    item.episodio++;
+
+    salvar();
+
+    abrirDetalhes(item);
+
+    renderizarTudo();
+
+  }
+);
+
+}
+
 }
 
 /* =========================
@@ -472,18 +1151,50 @@ NOTA / MÉDIA
 ========================= */
 
 function calcularMedia(item) {
-  if (item.notaVoce === null || item.notaEla === null) {
-    return null;
-  }
-  return ((Number(item.notaVoce) + Number(item.notaEla)) / 2).toFixed(1);
+
+if (
+item.notaVoce === null ||
+item.notaEla === null
+) {
+
+return null;
+
+}
+
+return (
+(
+Number(item.notaVoce) +
+Number(item.notaEla)
+) / 2
+).toFixed(1);
+
 }
 
 function obterNota(item) {
-  const media = calcularMedia(item);
-  if (media !== null) return Number(media);
-  if (item.notaVoce !== null) return Number(item.notaVoce);
-  if (item.notaEla !== null) return Number(item.notaEla);
-  return -1;
+
+const media =
+calcularMedia(item);
+
+if (media !== null) {
+
+return Number(media);
+
+}
+
+if (item.notaVoce !== null) {
+
+return Number(item.notaVoce);
+
+}
+
+if (item.notaEla !== null) {
+
+return Number(item.notaEla);
+
+}
+
+return -1;
+
 }
 
 /* =========================
@@ -491,9 +1202,33 @@ RENDERIZAR TUDO
 ========================= */
 
 function renderizarTudo() {
-  if (paginaAtual === "principal") renderizar();
-  if (paginaAtual === "favoritos") renderizarFavoritos();
-  if (paginaAtual === "categoria") renderizarCategoria(filtroAtual);
+
+if (
+paginaAtual === "principal"
+) {
+
+renderizar();
+
+}
+
+if (
+paginaAtual === "favoritos"
+) {
+
+renderizarFavoritos();
+
+}
+
+if (
+paginaAtual === "categoria"
+) {
+
+renderizarCategoria(
+  filtroAtual
+);
+
+}
+
 }
 
 /* =========================
@@ -501,126 +1236,88 @@ VAZIOS
 ========================= */
 
 function mostrarVazios() {
-  const secoes = [
-    ["assistindo", "Nada sendo assistido."],
-    ["assistir", "Nenhum título na lista."],
-    ["assistidos", "Nenhum título assistido."]
-  ];
 
-  secoes.forEach(([id, texto]) => {
-    const elemento = document.getElementById(id);
-    if (elemento && elemento.children.length === 0) {
-      elemento.innerHTML = `<div class="vazio">${texto}</div>`;
-    }
-  });
+const secoes = [
+
+[
+  "assistindo",
+  "Nada sendo assistido."
+],
+
+[
+  "assistir",
+  "Nenhum título na lista."
+],
+
+[
+  "assistidos",
+  "Nenhum título assistido."
+]
+
+];
+
+secoes.forEach(
+([id, texto]) => {
+
+const elemento =
+    document.getElementById(id);
+
+
+  if (
+    elemento.children.length === 0
+  ) {
+
+    elemento.innerHTML = `
+      <div class="vazio">
+        ${texto}
+      </div>
+    `;
+
+  }
+
+}
+
+);
+
 }
 
 /* =========================
-SUPABASE - SALVAR
+SALVAR
 ========================= */
 
-async function salvarItem(item) {
-  const dados = {
-    titulo: item.titulo,
-    tipo: item.tipo,
-    status: item.status,
-    capa: item.capa || null,
-    temporada: item.temporada,
-    episodio: item.episodio,
-    favorito: item.favorito,
-    nota_voce: item.notaVoce,
-    nota_ela: item.notaEla,
-    adicionado_por: item.adicionado_por || "usuario"
-  };
+function salvar() {
 
-  const { data, error } = await supabase
-    .from("nossa_lista")
-    .insert([dados])
-    .select();
+localStorage.setItem(
+"nossaLista",
+JSON.stringify(conteudos)
+);
 
-  if (error) {
-    console.error("Erro ao salvar:", error);
-    alert("Não foi possível salvar no banco de dados.");
-    return null;
-  }
-
-  const criado = data[0];
-  return {
-    id: criado.id,
-    titulo: criado.titulo,
-    tipo: criado.tipo,
-    status: criado.status,
-    capa: criado.capa || "",
-    temporada: criado.temporada,
-    episodio: criado.episodio,
-    favorito: criado.favorito || false,
-    notaVoce: criado.nota_voce,
-    notaEla: criado.nota_ela,
-    adicionado_por: criado.adicionado_por
-  };
-}
-
-/* =========================
-SUPABASE - ATUALIZAR
-========================= */
-
-async function atualizarNoBanco(item) {
-  const dados = {
-    titulo: item.titulo,
-    tipo: item.tipo,
-    status: item.status,
-    capa: item.capa || null,
-    temporada: item.temporada,
-    episodio: item.episodio,
-    favorito: item.favorito,
-    nota_voce: item.notaVoce,
-    nota_ela: item.notaEla
-  };
-
-  const { error } = await supabase
-    .from("nossa_lista")
-    .update(dados)
-    .eq("id", item.id);
-
-  if (error) {
-    console.error("Erro ao atualizar:", error);
-    alert("Não foi possível salvar a alteração.");
-    return false;
-  }
-
-  return true;
 }
 
 /* =========================
 CARREGAR
 ========================= */
 
-async function carregar() {
-  const { data, error } = await supabase.from("nossa_lista").select("*");
+function carregar() {
 
-  if (error) {
-    console.error("Erro ao carregar:", error);
-    alert("Não foi possível carregar a lista.");
-    conteudos = [];
-    renderizar();
-    return;
-  }
+const dados =
+localStorage.getItem(
+"nossaLista"
+);
 
-  conteudos = (data || []).map((item) => ({
-    id: item.id,
-    titulo: item.titulo,
-    tipo: item.tipo,
-    status: item.status,
-    capa: item.capa || "",
-    temporada: item.temporada,
-    episodio: item.episodio,
-    favorito: item.favorito || false,
-    notaVoce: item.nota_voce,
-    notaEla: item.nota_ela,
-    adicionado_por: item.adicionado_por
-  }));
+if (!dados) return;
 
-  renderizar();
+try {
+
+conteudos =
+  JSON.parse(dados);
+
+} catch {
+
+conteudos = [];
+
+}
+
 }
 
 /* =========================
@@ -628,12 +1325,22 @@ SEGURANÇA DO TEXTO
 ========================= */
 
 function escapar(texto) {
-  return String(texto)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+
+return String(texto)
+
+.replaceAll("&", "&amp;")
+
+.replaceAll("<", "&lt;")
+
+.replaceAll(">", "&gt;")
+
+.replaceAll('"', "&quot;")
+
+.replaceAll(
+  "'",
+  "&#039;"
+);
+
 }
 
 /* =========================
@@ -641,4 +1348,5 @@ INICIAR
 ========================= */
 
 carregar();
-                           
+
+renderizar();
