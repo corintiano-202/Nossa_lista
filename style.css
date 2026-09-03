@@ -623,4 +623,32 @@ form select:focus {
     gap: 10px;
   }
   }
-  
+  /* BOTÃO VOLTAR TRANSLÚCIDO */
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 16px;
+
+  border: 1px solid var(--glass-borda);
+  border-radius: var(--raio-pills);
+
+  background: var(--glass-card);
+  color: var(--texto);
+
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.voltar:hover {
+  background: var(--glass-card-hover);
+  border-color: var(--glass-borda-destaque);
+  transform: translateX(-2px);
+}
+
