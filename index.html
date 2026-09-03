@@ -6,269 +6,140 @@
   <title>Nossa Lista</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header class="topbar">
-
-  <h1>Nossa Lista</h1>
-
-  <div class="top-actions">
-    <button id="btnFavoritos">★ Favoritos</button>
-    <button id="btnAdicionar">+ Adicionar</button>
-  </div>
-
-</header>
-
-
-<nav class="filtros">
-
-  <button class="filtro ativo" data-tipo="todos">
-    Todos
-  </button>
-
-  <button class="filtro" data-tipo="filme">
-    Filmes
-  </button>
-
-  <button class="filtro" data-tipo="serie">
-    Séries
-  </button>
-
-</nav>
-
-
-<main id="paginaPrincipal">
-
-  <section class="secao">
-
-    <button class="titulo-secao">
-      <span>Assistindo</span>
-    </button>
-
-    <div id="assistindo" class="lista"></div>
-
-  </section>
-
-
-  <section class="secao secao-carrossel">
-
-    <button class="titulo-secao">
-      <span>Assistir</span>
-    </button>
-
-    <div id="assistir" class="lista carrossel"></div>
-
-    <button id="verTodosAssistir" class="ver-todos escondido">
-      ... Ver todos
-    </button>
-
-  </section>
-
-
-  <section class="secao">
-
-    <button class="titulo-secao">
-      <span>Assistidos</span>
-    </button>
-
-    <div id="assistidos" class="lista"></div>
-
-  </section>
-
-</main>
-
-
-<!-- =========================
-     ABA FAVORITOS
-========================= -->
-
-<main id="paginaFavoritos" class="pagina escondido">
-
-  <div class="cabecalho-pagina">
-
-    <button id="voltarFavoritos" class="voltar">
-      ← Voltar
-    </button>
-
-    <h2>Favoritos</h2>
-
-  </div>
-
-  <div id="listaFavoritos" class="lista"></div>
-
-</main>
-
-
-<!-- =========================
-     ABA DE CATEGORIA
-========================= -->
-
-<main id="paginaCategoria" class="pagina escondido">
-
-  <div class="cabecalho-pagina">
-
-    <button id="voltarCategoria" class="voltar">
-      ← Voltar
-    </button>
-
-    <h2 id="tituloCategoria"></h2>
-
-  </div>
-
-  <div id="listaCategoria"></div>
-
-</main>
-
-
-<!-- =========================
-     MODAL ADICIONAR
-========================= -->
-
-<div id="modalAdicionar" class="modal escondido">
-
-  <div class="modal-caixa">
-
-    <button class="fechar" id="fecharAdicionar">
-      ×
-    </button>
-
-    <h2>Adicionar</h2>
-
-    <form id="formAdicionar">
-
-      <label>
-        Título
-
-        <input
-          id="titulo"
-          type="text"
-          placeholder="Nome do filme ou série"
-          required
-        >
-      </label>
-
-
-      <label>
-        Tipo
-
-        <select id="tipo">
-
-          <option value="filme">
-            Filme
-          </option>
-
-          <option value="serie">
-            Série
-          </option>
-
-        </select>
-      </label>
-
-
-      <label>
-        Status
-
-        <select id="status">
-
-          <option value="assistir">
-            Assistir
-          </option>
-
-          <option value="assistindo">
-            Assistindo
-          </option>
-
-        </select>
-      </label>
-
-
-      <div id="dadosSerie" class="escondido">
-
-        <label>
-          Temporada
-
-          <input
-            id="temporada"
-            type="number"
-            min="1"
-            value="1"
-          >
-        </label>
-
-
-        <label>
-          Episódio
-
-          <input
-            id="episodio"
-            type="number"
-            min="1"
-            value="1"
-          >
-        </label>
-
-      </div>
-
-
-      <label>
-        Capa
-
-        <input
-          id="capa"
-          type="file"
-          accept="image/*"
-        >
-
-        <small id="nomeCapa">
-          Escolha uma imagem da galeria
-        </small>
-
-        <img
-          id="previewCapa"
-          class="preview-capa escondido"
-          alt="Prévia da capa"
-        >
-
-      </label>
-
-
-      <button
-        type="submit"
-        class="btn-principal"
-      >
-        Adicionar à lista
+  <!-- =========================
+       CABEÇALHO E NAVEGAÇÃO
+  ========================= -->
+  <header class="topbar">
+    <h1>Nossa Lista</h1>
+    <div class="top-actions">
+      <button id="btnFavoritos" type="button">★ Favoritos</button>
+      <button id="btnAdicionar" type="button">+ Adicionar</button>
+    </div>
+  </header>
+
+  <nav class="filtros" aria-label="Filtros de conteúdo">
+    <button type="button" class="filtro ativo" data-tipo="todos">Todos</button>
+    <button type="button" class="filtro" data-tipo="filme">Filmes</button>
+    <button type="button" class="filtro" data-tipo="serie">Séries</button>
+  </nav>
+
+  <!-- =========================
+       PÁGINA PRINCIPAL
+  ========================= -->
+  <main id="paginaPrincipal">
+    <section class="secao">
+      <button type="button" class="titulo-secao">
+        <span>Assistindo</span>
       </button>
+      <div id="assistindo" class="lista"></div>
+    </section>
 
-    </form>
+    <section class="secao secao-carrossel">
+      <button type="button" class="titulo-secao">
+        <span>Assistir</span>
+      </button>
+      <div id="assistir" class="lista carrossel"></div>
+      <button type="button" id="verTodosAssistir" class="ver-todos escondido">
+        ... Ver todos
+      </button>
+    </section>
 
+    <section class="secao">
+      <button type="button" class="titulo-secao">
+        <span>Assistidos</span>
+      </button>
+      <div id="assistidos" class="lista"></div>
+    </section>
+  </main>
+
+  <!-- =========================
+       ABA FAVORITOS
+  ========================= -->
+  <main id="paginaFavoritos" class="pagina escondido">
+    <div class="cabecalho-pagina">
+      <button type="button" id="voltarFavoritos" class="voltar">← Voltar</button>
+      <h2>Favoritos</h2>
+    </div>
+    <div id="listaFavoritos" class="lista"></div>
+  </main>
+
+  <!-- =========================
+       ABA DE CATEGORIA
+  ========================= -->
+  <main id="paginaCategoria" class="pagina escondido">
+    <div class="cabecalho-pagina">
+      <button type="button" id="voltarCategoria" class="voltar">← Voltar</button>
+      <h2 id="tituloCategoria"></h2>
+    </div>
+    <div id="listaCategoria" class="lista"></div>
+  </main>
+
+  <!-- =========================
+       MODAL ADICIONAR
+  ========================= -->
+  <div id="modalAdicionar" class="modal escondido" role="dialog" aria-modal="true" aria-labelledby="tituloModalAdd">
+    <div class="modal-caixa">
+      <button type="button" class="fechar" id="fecharAdicionar" aria-label="Fechar modal">&times;</button>
+      <h2 id="tituloModalAdd">Adicionar</h2>
+
+      <form id="formAdicionar">
+        <div class="campo-form">
+          <label for="titulo">Título</label>
+          <input id="titulo" type="text" placeholder="Nome do filme ou série" required>
+        </div>
+
+        <div class="campo-form">
+          <label for="tipo">Tipo</label>
+          <select id="tipo">
+            <option value="filme">Filme</option>
+            <option value="serie">Série</option>
+          </select>
+        </div>
+
+        <div class="campo-form">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="assistir">Assistir</option>
+            <option value="assistindo">Assistindo</option>
+          </select>
+        </div>
+
+        <div id="dadosSerie" class="escondido">
+          <div class="campo-form">
+            <label for="temporada">Temporada</label>
+            <input id="temporada" type="number" min="1" value="1">
+          </div>
+
+          <div class="campo-form">
+            <label for="episodio">Episódio</label>
+            <input id="episodio" type="number" min="1" value="1">
+          </div>
+        </div>
+
+        <div class="campo-form">
+          <label for="capa">Capa</label>
+          <input id="capa" type="file" accept="image/*">
+          <small id="nomeCapa">Escolha uma imagem da galeria</small>
+          <img id="previewCapa" class="preview-capa escondido" alt="Prévia da capa">
+        </div>
+
+        <button type="submit" class="btn-principal">Adicionar à lista</button>
+      </form>
+    </div>
   </div>
 
-</div>
-
-
-<!-- =========================
-     MODAL DETALHES
-========================= -->
-
-<div id="modalDetalhes" class="modal escondido">
-
-  <div class="modal-caixa detalhes">
-
-    <button class="fechar" id="fecharDetalhes">
-      ×
-    </button>
-
-    <div id="detalhesConteudo"></div>
-
+  <!-- =========================
+       MODAL DETALHES
+  ========================= -->
+  <div id="modalDetalhes" class="modal escondido" role="dialog" aria-modal="true">
+    <div class="modal-caixa detalhes">
+      <button type="button" class="fechar" id="fecharDetalhes" aria-label="Fechar modal">&times;</button>
+      <div id="detalhesConteudo"></div>
+    </div>
   </div>
 
-</div>
-
-<!-- Biblioteca oficial do Supabase -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<!-- Seu script principal -->
-<script src="app.js"></script>
-
+  <script src="app.js"></script>
 </body>
 </html>
