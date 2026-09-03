@@ -1,261 +1,272 @@
-import { useMemo, useState } from "react";
-import { Dices, Search, Sparkles, Star } from "lucide-react";
-import { authClient } from "../lib/auth";
-import { useItems, useUpdateItem } from "../queries/items";
-import type { Item } from "../../api/database/schema";
-import { LoginScreen } from "../components/login-screen";
-import { Shell, type Tab } from "../components/shell";
-import { ItemCard } from "../components/item-card";
-import { ItemSheet } from "../components/item-sheet";
-import { AddDialog } from "../components/add-dialog";
-import { Chip, Panel, PrimaryButton, Spinner } from "../components/ui/glass";
-import {
-  KIND_FILTERS,
-  KIND_LABEL,
-  STATUS_FILTERS,
-  average,
-  formatNote,
-  posterUrl,
-} from "../lib/media";
-import type { Kind, Status } from "../lib/media";
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nossa Lista</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 
-function Empty({ onAdd, text }: { onAdd?: () => void; text: string }) {
-  return (
-    <Panel className="rise mt-6 px-6 py-14 text-center">
-      <Sparkles className="mx-auto size-6 text-accent" strokeWidth={1.6} />
-      <p className="mt-4 text-sm text-muted-foreground">{text}</p>
-      {onAdd && (
-        <PrimaryButton onClick={onAdd} className="mx-auto mt-5">
-          Adicionar o primeiro
-        </PrimaryButton>
-      )}
-    </Panel>
-  );
-}
+<body>
 
-function RankingList({ items, onOpen }: { items: Item[]; onOpen: (item: Item) => void }) {
-  const ranked = items
-    .map((item) => ({ item, media: average(item.ratingAnna, item.ratingVini) }))
-    .filter((row): row is { item: Item; media: number } => row.media !== null)
-    .sort((a, b) => b.media - a.media);
+<header class="topbar">
 
-  if (ranked.length === 0) {
-    return <Empty text="Ninguém deu nota ainda. Avalia um título pra ele entrar no ranking." />;
-  }
+  <h1>Nossa Lista</h1>
 
-  return (
-    <ul className="mt-4 space-y-2.5">
-      {ranked.map(({ item, media }, index) => (
-        <li key={item.id} className="rise" style={{ animationDelay: `${Math.min(index, 12) * 45}ms` }}>
-          <button
-            type="button"
-            onClick={() => onOpen(item)}
-            className="glass flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition-all duration-200 hover:border-white/25"
+  <div class="top-actions">
+    <button id="btnFavoritos">★ Favoritos</button>
+    <button id="btnAdicionar">+ Adicionar</button>
+  </div>
+
+</header>
+
+
+<nav class="filtros">
+
+  <button class="filtro ativo" data-tipo="todos">
+    Todos
+  </button>
+
+  <button class="filtro" data-tipo="filme">
+    Filmes
+  </button>
+
+  <button class="filtro" data-tipo="serie">
+    Séries
+  </button>
+
+</nav>
+
+
+<main id="paginaPrincipal">
+
+  <section class="secao">
+
+    <button class="titulo-secao">
+      <span>Assistindo</span>
+    </button>
+
+    <div id="assistindo" class="lista"></div>
+
+  </section>
+
+
+  <section class="secao secao-carrossel">
+
+    <button class="titulo-secao">
+      <span>Assistir</span>
+    </button>
+
+    <div id="assistir" class="lista carrossel"></div>
+
+    <button id="verTodosAssistir" class="ver-todos escondido">
+      ... Ver todos
+    </button>
+
+  </section>
+
+
+  <section class="secao">
+
+    <button class="titulo-secao">
+      <span>Assistidos</span>
+    </button>
+
+    <div id="assistidos" class="lista"></div>
+
+  </section>
+
+</main>
+
+
+<!-- =========================
+     ABA FAVORITOS
+========================= -->
+
+<main id="paginaFavoritos" class="pagina escondido">
+
+  <div class="cabecalho-pagina">
+
+    <button id="voltarFavoritos" class="voltar">
+      ← Voltar
+    </button>
+
+    <h2>Favoritos</h2>
+
+  </div>
+
+  <div id="listaFavoritos" class="lista"></div>
+
+</main>
+
+
+<!-- =========================
+     ABA DE CATEGORIA
+========================= -->
+
+<main id="paginaCategoria" class="pagina escondido">
+
+  <div class="cabecalho-pagina">
+
+    <button id="voltarCategoria" class="voltar">
+      ← Voltar
+    </button>
+
+    <h2 id="tituloCategoria"></h2>
+
+  </div>
+
+  <div id="listaCategoria"></div>
+
+</main>
+
+
+<!-- =========================
+     MODAL ADICIONAR
+========================= -->
+
+<div id="modalAdicionar" class="modal escondido">
+
+  <div class="modal-caixa">
+
+    <button class="fechar" id="fecharAdicionar">
+      ×
+    </button>
+
+    <h2>Adicionar</h2>
+
+    <form id="formAdicionar">
+
+      <label>
+        Título
+
+        <input
+          id="titulo"
+          type="text"
+          placeholder="Nome do filme ou série"
+          required
+        >
+      </label>
+
+
+      <label>
+        Tipo
+
+        <select id="tipo">
+
+          <option value="filme">
+            Filme
+          </option>
+
+          <option value="serie">
+            Série
+          </option>
+
+        </select>
+      </label>
+
+
+      <label>
+        Status
+
+        <select id="status">
+
+          <option value="assistir">
+            Assistir
+          </option>
+
+          <option value="assistindo">
+            Assistindo
+          </option>
+
+        </select>
+      </label>
+
+
+      <div id="dadosSerie" class="escondido">
+
+        <label>
+          Temporada
+
+          <input
+            id="temporada"
+            type="number"
+            min="1"
+            value="1"
           >
-            <span className="font-display w-7 shrink-0 text-center text-xl font-semibold text-muted-foreground">
-              {index + 1}
-            </span>
-            <div className="h-[66px] w-11 shrink-0 overflow-hidden rounded-xl bg-white/5">
-              {posterUrl(item.posterKey) && (
-                <img
-                  src={posterUrl(item.posterKey)!}
-                  alt={item.title}
-                  className="size-full object-cover"
-                />
-              )}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold">{item.title}</p>
-              <p className="mt-1 text-[11px] text-muted-foreground">
-                {KIND_LABEL[item.kind as Kind]}
-                {item.year ? ` · ${item.year}` : ""}
-              </p>
-              <p className="mt-1 text-[11px]">
-                <span className="text-rose">Anna {formatNote(item.ratingAnna)}</span>
-                <span className="mx-1.5 text-muted-foreground/50">·</span>
-                <span className="text-sky">Vini {formatNote(item.ratingVini)}</span>
-              </p>
-            </div>
-            <span className="font-display inline-flex shrink-0 items-center gap-1 pr-1 text-2xl font-semibold text-accent">
-              <Star className="size-4 fill-current" />
-              {formatNote(media)}
-            </span>
-          </button>
-        </li>
-      ))}
-    </ul>
-  );
-}
+        </label>
 
-function Index() {
-  const { data: session, isPending } = authClient.useSession();
-  const signedIn = Boolean(session?.user);
 
-  const items = useItems(signedIn);
-  const update = useUpdateItem();
+        <label>
+          Episódio
 
-  const [tab, setTab] = useState<Tab>("lista");
-  const [kind, setKind] = useState<Kind | "todos">("todos");
-  const [status, setStatus] = useState<Status | "todos">("todos");
-  const [term, setTerm] = useState("");
-  const [adding, setAdding] = useState(false);
-  const [openId, setOpenId] = useState<number | null>(null);
+          <input
+            id="episodio"
+            type="number"
+            min="1"
+            value="1"
+          >
+        </label>
 
-  const all = items.data ?? [];
-
-  const filtered = useMemo(() => {
-    const query = term.trim().toLowerCase();
-    return all.filter((item) => {
-      if (tab === "favoritos" && !item.favorite) return false;
-      if (kind !== "todos" && item.kind !== kind) return false;
-      if (status !== "todos" && item.status !== status) return false;
-      if (query && !item.title.toLowerCase().includes(query)) return false;
-      return true;
-    });
-  }, [all, tab, kind, status, term]);
-
-  const open = all.find((item) => item.id === openId) ?? null;
-
-  function shuffle() {
-    const pool = all.filter((item) => item.status !== "assistido");
-    const source = pool.length > 0 ? pool : all;
-    if (source.length === 0) {
-      setAdding(true);
-      return;
-    }
-    setOpenId(source[Math.floor(Math.random() * source.length)].id);
-  }
-
-  if (isPending) {
-    return (
-      <div className="grid min-h-dvh place-items-center">
-        <Spinner className="size-6" />
       </div>
-    );
-  }
 
-  if (!signedIn) return <LoginScreen />;
 
-  return (
-    <>
-      <Shell
-        tab={tab}
-        onTab={setTab}
-        onAdd={() => setAdding(true)}
-        onShuffle={shuffle}
-        userName={session!.user.name}
-        userImage={session!.user.image}
+      <label>
+        Capa
+
+        <input
+          id="capa"
+          type="file"
+          accept="image/*"
+        >
+
+        <small id="nomeCapa">
+          Escolha uma imagem da galeria
+        </small>
+
+        <img
+          id="previewCapa"
+          class="preview-capa escondido"
+          alt="Prévia da capa"
+        >
+
+      </label>
+
+
+      <button
+        type="submit"
+        class="btn-principal"
       >
-        {tab === "ranking" ? (
-          <>
-            <div className="rise mt-3 flex items-baseline justify-between px-1">
-              <h2 className="text-2xl font-semibold">Ranking do casal</h2>
-              <span className="text-[11px] text-muted-foreground">média das duas notas</span>
-            </div>
-            {items.isLoading ? (
-              <div className="mt-10 grid place-items-center">
-                <Spinner className="size-6" />
-              </div>
-            ) : (
-              <RankingList items={all} onOpen={(item) => setOpenId(item.id)} />
-            )}
-          </>
-        ) : (
-          <>
-            <div className="rise relative mt-3">
-              <Search className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
-              <input
-                value={term}
-                onChange={(e) => setTerm(e.target.value)}
-                placeholder="Buscar na lista"
-                className="glass w-full rounded-full py-3.5 pr-4 pl-11 text-sm outline-none placeholder:text-muted-foreground/70 focus:border-white/25"
-              />
-            </div>
+        Adicionar à lista
+      </button>
 
-            <div className="no-scrollbar rise -mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 md:mx-0 md:px-0">
-              {KIND_FILTERS.map((option) => (
-                <Chip
-                  key={option.value}
-                  active={kind === option.value}
-                  onClick={() => setKind(option.value)}
-                  className={kind === option.value ? "text-accent" : undefined}
-                >
-                  {option.label}
-                </Chip>
-              ))}
-            </div>
+    </form>
 
-            <div className="no-scrollbar rise -mx-4 mt-1.5 flex gap-1.5 overflow-x-auto px-4 md:mx-0 md:px-0">
-              {STATUS_FILTERS.map((option) => (
-                <Chip
-                  key={option.value}
-                  active={status === option.value}
-                  onClick={() => setStatus(option.value)}
-                  className={status === option.value ? "text-sky" : undefined}
-                >
-                  {option.label}
-                </Chip>
-              ))}
-            </div>
+  </div>
 
-            <div className="mt-3 flex items-center justify-between px-1">
-              <h2 className="text-xl font-semibold">
-                {tab === "favoritos" ? "Favoritos" : "Nossa lista"}
-              </h2>
-              <span className="text-[11px] text-muted-foreground">
-                {filtered.length} {filtered.length === 1 ? "título" : "títulos"}
-              </span>
-            </div>
+</div>
 
-            {items.isLoading ? (
-              <div className="mt-10 grid place-items-center">
-                <Spinner className="size-6" />
-              </div>
-            ) : items.isError ? (
-              <Empty text="Não deu pra carregar a lista. Recarrega a página." />
-            ) : filtered.length === 0 ? (
-              <Empty
-                text={
-                  all.length === 0
-                    ? "A lista tá vazia. Busca um filme, série ou anime pra começar."
-                    : "Nenhum título com esses filtros."
-                }
-                onAdd={all.length === 0 ? () => setAdding(true) : undefined}
-              />
-            ) : (
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                {filtered.map((item, index) => (
-                  <ItemCard
-                    key={item.id}
-                    item={item}
-                    index={index}
-                    onOpen={() => setOpenId(item.id)}
-                    onToggleFavorite={() =>
-                      update.mutate({ id: item.id, favorite: !item.favorite })
-                    }
-                  />
-                ))}
-              </div>
-            )}
 
-            {all.length > 1 && (
-              <button
-                type="button"
-                onClick={shuffle}
-                className="glass-soft mx-auto mt-6 flex items-center gap-2 rounded-full px-5 py-3 text-[13px] font-medium text-muted-foreground transition-all hover:bg-white/10 hover:text-foreground"
-              >
-                <Dices className="size-4" /> O que assistir hoje?
-              </button>
-            )}
-          </>
-        )}
-      </Shell>
+<!-- =========================
+     MODAL DETALHES
+========================= -->
 
-      {adding && <AddDialog onClose={() => setAdding(false)} />}
-      {open && <ItemSheet item={open} onClose={() => setOpenId(null)} />}
-    </>
-  );
-}
+<div id="modalDetalhes" class="modal escondido">
 
-export default Index;
-        
+  <div class="modal-caixa detalhes">
+
+    <button class="fechar" id="fecharDetalhes">
+      ×
+    </button>
+
+    <div id="detalhesConteudo"></div>
+
+  </div>
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
