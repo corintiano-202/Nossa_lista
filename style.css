@@ -20,7 +20,7 @@
   
   --blur: blur(20px);
   --sombra-soft: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  --raio-suave: 18px;
+  --raio-suave: 20px;
   --raio-pills: 999px;
 }
 
@@ -59,8 +59,7 @@ button {
   align-items: center;
   justify-content: space-between;
 
-  width: 90%;
-  max-width: 1100px;
+  width: min(1000px, 92%);
   margin: 10px auto 0;
   padding: 12px 24px;
 
@@ -120,8 +119,7 @@ button {
   gap: 8px;
   overflow-x: auto;
 
-  width: 90%;
-  max-width: 1100px;
+  width: min(1000px, 92%);
   margin: 15px auto;
   padding: 5px 0;
 
@@ -158,16 +156,23 @@ button {
   font-weight: 600;
 }
 
-/* CONTEÚDO PRINCIPAL */
+/* CONTAINER PRINCIPAL VERTICAL */
 
 main {
-  width: 90%;
-  max-width: 1100px;
-  margin: auto;
+  width: min(1000px, 92%);
+  margin: 20px auto 40px;
+  padding: 24px;
+
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-borda);
+  border-radius: 28px;
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: var(--sombra-soft);
 }
 
 .secao {
-  margin: 32px 0;
+  margin: 24px 0;
 }
 
 .titulo-secao {
@@ -176,13 +181,11 @@ main {
   justify-content: space-between;
 
   width: 100%;
-
   margin-bottom: 16px;
 
   border: 0;
   background: transparent;
   color: var(--texto);
-
   text-align: left;
 }
 
@@ -192,15 +195,19 @@ main {
   letter-spacing: -0.5px;
 }
 
-/* LISTAS E CARDS ESTILO VISION OS */
+/* LISTAS E CARDS VERTICAIS */
 
 .lista {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 16px;
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
   min-width: 0;
   overflow: hidden;
 
@@ -223,9 +230,10 @@ main {
 
 .capa {
   position: relative;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 3 / 4.2;
   overflow: hidden;
-  border-radius: calc(var(--raio-suave) - 2px) calc(var(--raio-suave) - 2px) 0 0;
+  border-radius: 16px;
+  margin: 6px;
   background: rgba(0, 0, 0, 0.2);
 }
 
@@ -234,6 +242,7 @@ main {
   height: 100%;
   display: block;
   object-fit: cover;
+  border-radius: 14px;
 }
 
 .sem-capa {
@@ -262,7 +271,7 @@ main {
 }
 
 .card-info {
-  padding: 12px;
+  padding: 8px 12px 12px;
 }
 
 .card-info h3 {
@@ -339,7 +348,35 @@ main {
   font-size: 13px;
 }
 
-/* MODAIS E PAINÉIS TRANSLÚCIDOS */
+/* BOTÃO VOLTAR */
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 16px;
+
+  border: 1px solid var(--glass-borda);
+  border-radius: var(--raio-pills);
+
+  background: var(--glass-card);
+  color: var(--texto);
+
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.voltar:hover {
+  background: var(--glass-card-hover);
+  border-color: var(--glass-borda-destaque);
+  transform: translateX(-2px);
+}
+
+/* MODAIS */
 
 .modal {
   position: fixed;
@@ -572,83 +609,26 @@ form select:focus {
   background: rgba(255, 0, 0, 0.2);
 }
 
-/* MOBILE RESPONSIVO */
+/* AJUSTES PARA CELULAR */
 
-@media (max-width: 700px) {
-
-  .topbar {
-    width: 95%;
-    padding: 10px 16px;
-  }
-
-  .topbar h1 {
-    font-size: 16px;
-  }
-
-  .top-actions button {
-    padding: 6px 12px;
-    font-size: 12px;
-  }
-
-  .filtros {
-    width: 95%;
-  }
-
+@media (max-width: 600px) {
   main {
     width: 95%;
+    padding: 16px;
+    margin-top: 10px;
+    border-radius: 20px;
   }
 
   .lista {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 
   .carrossel .card {
-    flex-basis: 120px;
+    flex: 0 0 135px;
   }
 
   .card-info {
-    padding: 8px;
-  }
-
-  .card-info h3 {
-    font-size: 11px;
-  }
-
-}
-
-@media (max-width: 400px) {
-  .lista {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    padding: 8px 10px 10px;
   }
   }
-  /* BOTÃO VOLTAR TRANSLÚCIDO */
-
-.voltar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 8px 16px;
-
-  border: 1px solid var(--glass-borda);
-  border-radius: var(--raio-pills);
-
-  background: var(--glass-card);
-  color: var(--texto);
-
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-
-  font-size: 13px;
-  font-weight: 500;
-  transition: all 0.2s ease;
-}
-
-.voltar:hover {
-  background: var(--glass-card-hover);
-  border-color: var(--glass-borda-destaque);
-  transform: translateX(-2px);
-}
-
